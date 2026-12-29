@@ -3,6 +3,7 @@
 いま使っている Excel の表を1つ読み込み、スマホで入力できる社内アプリにするシステムです。同じ行を2人が直したときは、あとの人の保存を止め、どちらの直しも消しません。
 
 - デモ: https://proto.exbridge.jp/khyouapp/
+- 導入版（Kurage App Store）: https://kappstore.exbridge.jp/app.php?id=7f2cd4385f85b29a
 - 組の本『AI駆動 Excelの表を社内アプリにする方法』: https://www.exdirect.net/mind/excel-app
 - 入れ方: [docs/01_setup.md](docs/01_setup.md)
 - Claude Code などの AI から使う（MCP）: [docs/02_mcp.md](docs/02_mcp.md)

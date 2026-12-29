@@ -1,7 +1,7 @@
 <?php
 // デモのトップ：Kurage 表アプリ の説明。画面は khyouapp.php
 $url = 'https://proto.exbridge.jp/khyouapp/';
-$kapp = '';   // Kurage App Store の商品の番号
+$kapp = '7f2cd4385f85b29a';   // Kurage App Store の商品の番号
 $title = 'Excelの表をスマホで入力する社内アプリに変えるシステム（Kurage 表アプリ）';
 $desc = 'いま使っているExcelの表を1つ読み込み、スマホで入力できる社内アプリにするシステムのデモです。年の無い日付や「〃」、同じ番号を先に見つけ、2人が同じ行を直したときは上書きを止めます。だれが何を直したかも残ります。';
 $share = '【Kurage 表アプリ】いまのExcelを1つ読み込むと、スマホで入力できる社内アプリに。2人が同じ行を直したら、上書きせずに止まります。架空の会社の見本で試せます。';
