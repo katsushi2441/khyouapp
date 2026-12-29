@@ -1,0 +1,6 @@
+outputs/
+*.sqlite
+khyouapp_data/
+public/khyouapp_config.php
+__pycache__/
+.env
