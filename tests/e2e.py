@@ -66,7 +66,7 @@ def demo(b, base):
     for r, qs in (("view", ("add&id=1", "act", "import", "props", "sheet_edit&id=1", "trash&id=1", "users")), ("edit", ("import", "props", "sheet_edit&id=1", "trash&id=1", "users", "settings"))):
         m.goto(U + "?as=" + r)
         for q in qs: m.goto(f"{U}?p={q}"); check(f"{r} に {q} は出ない", "見つかりません" in T(m))
-    m.goto(U + "?as=edit"); shot(m, "m_home"); m.goto(U + "?p=s&id=1"); check("ほかの訪問者の行は見えない", "見本旅館" in T(m), False); shot(m, "m_sheet"); m.goto(U + "?p=row&id=1"); shot(m, "m_row"); m.goto(U + "?p=add&id=2"); shot(m, "m_add"); m.goto(U + "?p=row&id=1"); m.select_option("#f_f4", "まだ"); m.fill("#f_f6", "a"); m.locator("#rival button").click(); m.wait_for_function("document.getElementById('rmsg').textContent.length>5"); press(m, "#rf button[name=save]"); shot(m, "m_merge")
+    m.goto(U + "?as=edit"); shot(m, "m_home"); m.goto(U + "?p=s&id=1"); check("ほかの訪問者の行は見えない", "見本旅館" in T(m), False); shot(m, "m_sheet"); m.goto(U + "?p=row&id=1"); shot(m, "m_row"); m.goto(U + "?p=add&id=2"); shot(m, "m_add"); m.goto(U + "?p=row&id=1"); m.select_option("#f_f4", "まだ"); m.fill("#f_f6", "木曜の朝なら入れる。支配人に聞いた"); m.locator("#rival button").click(); m.wait_for_function("document.getElementById('rmsg').textContent.length>5"); press(m, "#rf button[name=save]"); shot(m, "m_merge")
     m.goto(U + "?as=admin&p=import"); press(m, "button[name=sample]"); shot(m, "m_imp"); press(m, "button:has-text('決めて、直すところを見る')"); shot(m, "m_fix"); m.goto(U + "?p=props"); shot(m, "m_props"); m.goto(U + "?p=sheet_edit&id=1"); shot(m, "m_sheet_edit"); m.goto(base + "/"); shot(m, "m_index"); g.goto(base + "/"); shot(g, "index")
     check("デモの AI の入口は閉じている", http(U + "?p=mcp", b"{}", {"Authorization": "Bearer " + TOKEN})[0], 404)
 
