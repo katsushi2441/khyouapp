@@ -108,7 +108,7 @@ function kh_page_s(int $id): void
 }
 function kh_page_csv(int $id): void
 {
-    if (!$s = kh_need($id)) return; $on = kh_on($s); $o = kh_csv_out($s['name']); kh_put($o, array_merge(array('番号'), array_column($on, 'l'), array('最後に直した人', '最後に直した日時'))); foreach (kh_rows($s) as $r) kh_put($o, array_merge(array($r['id']), array_map(fn($f) => $f['t'] === 'num' ? (string)($r['d'][$f['k']] ?? '') : kh_show($f, (string)($r['d'][$f['k']] ?? '')), $on), array($r['by_'], $r['updated_at'])));
+    if (!$s = kh_need($id)) return; $on = kh_on($s); $o = kh_csv_out($s['name']); kh_put($o, array_merge(array(in_array('番号', array_column($on, 'l'), true) ? '行の番号' : '番号'), array_column($on, 'l'), array('最後に直した人', '最後に直した日時'))); foreach (kh_rows($s) as $r) kh_put($o, array_merge(array($r['id']), array_map(fn($f) => $f['t'] === 'num' ? (string)($r['d'][$f['k']] ?? '') : kh_show($f, (string)($r['d'][$f['k']] ?? '')), $on), array($r['by_'], $r['updated_at'])));
 }
 
 /* ================= 1行 ================= */

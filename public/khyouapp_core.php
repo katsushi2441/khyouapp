@@ -52,10 +52,10 @@ function kh_guess(array $sheet, int $head): array
         $d = array_count_values(array_map(fn($x) => $x, $v)); $rate = fn(callable $f) => $k ? count(array_filter($v, $f)) / $k : 0; $t = 'text'; $o = array(); $why = ''; $on = 1; $code = (bool)preg_match('/番号|コード|型番|品番|郵便|No\.?$|№|ID$/iu', $l); $person = (bool)preg_match(KH_PERSON, $l);
         $day = $rate(fn($x) => kh_date($x) !== null); $dayish = $rate(fn($x) => (bool)preg_match('/^\D{0,2}\d{1,4}[\/月.年\-]\d{1,2}/u', kh_half($x)));
         if ($k === 0 && preg_match('/日$|期限|納期/u', $l)) { $t = 'date'; $why = 'まだ何も書かれていません'; } elseif ($k === 0) { $on = 0; $why = '何も書かれていません'; } elseif ($day >= .6 || ($day + $dayish > .6 && preg_match('/日$|期限|納期|締/u', $l))) $t = 'date';
-        elseif (!$code && !$person && $rate(fn($x) => kh_yes($x) !== null) == 1 && count($d) <= 3) $t = 'yes';
+        elseif (!$code && !$person && $rate(fn($x) => kh_yes($x) !== null) == 1 && count($d) <= 3 && !(count($d) === 1 && is_numeric(kh_half((string)array_key_first($d)))) ) $t = 'yes';
         elseif (!$code && !$person && $rate(fn($x) => kh_num($x) !== null && !preg_match('/^0\d/', $x)) >= .9) $t = 'num';
         elseif ($rate(fn($x) => str_contains($x, "\n") || mb_strlen($x) > 40) > .1 || preg_match('/備考|メモ|内容|気づ|詳細|コメント|理由/u', $l)) $t = 'long';
-        elseif (!$code && !$person && $k >= 6 && count($d) <= 7 && $k / count($d) >= 2 && max(array_map('mb_strlen', array_map('strval', array_keys($d)))) <= 14) { $t = 'select'; arsort($d); $o = kh_uniq_same(array_map('strval', array_keys($d))); }
+        elseif (!$code && !$person && $k >= 6 && count($d) >= 2 && count($d) <= 7 && $k / count($d) >= 2 && max(array_map('mb_strlen', array_map('strval', array_keys($d)))) <= 14) { arsort($d); $o = kh_uniq_same(array_map('strval', array_keys($d))); if (count($o) >= 2) $t = 'select'; else $o = array(); }
         $calc = (int)($sheet['calc'][$c] ?? 0); if ($calc && $calc >= $k * .6) { $on = 0; $why = '式で計算している列です。アプリでは計算しません'; } if ($on && preg_match('/^(通し|連番|No\.?|№|#)/iu', $l) && kh_serial($v)) { $on = 0; $why = '上からの通し番号です。アプリが行に番号を付けます'; }
         $full = $n > 0 && $k === $n; $r = $on && $full && $t !== 'yes' && $req < 2 ? 1 : 0; $req += $r; $u = $on && $code && $k >= 3 && count($d) >= $k * .8 && $uq === 0 ? 1 : 0; $uq += $u;
         $it[] = array('c' => $c, 'l' => mb_substr($l, 0, 30), 't' => $t, 'o' => array_slice($o, 0, 12), 'req' => $r, 'uniq' => $u, 'list' => $t === 'long' ? 0 : 1, 'ai' => $person ? 0 : 1, 'on' => $on, 'why' => $why, 'person' => $person ? 1 : 0);
